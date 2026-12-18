@@ -1,5 +1,5 @@
 # WaffleBot
-Ultra-low-profile (**7.0 mm total height**) 4WD tank-drive ESP32-S3 FPV rover built on a single **0.8 mm** hand-solderable PCB.
+Ultra-low-profile (**<10.00000 mm total height**) 4WD tank-drive ESP32-S3 FPV rover built on a single **0.8 mm** hand-solderable PCB.
 
 ---
 
