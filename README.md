@@ -19,48 +19,29 @@ Ultra-low-profile (**<10.00000 mm total height**) 4WD tank-drive ESP32-S3 FPV ro
 
 ---
 
-## Hardware & Bill of Materials (BOM)
 
-### LCSC Electronic Components
+## Bill of Materials (BOM)
 
-| Ref | Part | Value / Model | Package | LCSC # | Qty |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `U1` | ESP32-S3 Module | `ESP32-S3-WROOM-1-N8R2` | SMD Castellated (1.27 mm) | `C2913204` | 1 |
-| `U2` | Dual H-Bridge Driver | `DRV8833PWPR` | HTSSOP-16 (0.65 mm) | `C50506` | 1 |
-| `U3` | 3.3V 500mA LDO | `ME6211C33M5G-N` | SOT-23-5 | `C82942` | 1 |
-| `U4` | 1S LiPo Charger | `TP4056` | ESOP-8 | `C16581` | 1 |
-| `J1` | Camera FPC Socket | `FPC-05F-24PH20` (Bottom Contact) | 24-Pin 0.5 mm | `C2856805` | 1 |
-| `J2` | USB-C Receptacle | 16-Pin USB 2.0 Type-C | SMD Mid/Top | `C2765186` | 1 |
-| `Q1` | N-Channel MOSFET | `2N7002` | SOT-23 | `C8545` | 1 |
-| `D1` | Charge Indicator LED | Red LED | `0805` | `C84256` | 1 |
-| `D3` | Addressable RGB LED | `WS2812B` | `5050` PLCC-4 | `C114586` | 1 |
-| `BZ1` | Passive Magnetic Buzzer | `MLT-5020` | SMD 5.0 × 5.0 × 2.0 mm | `C94597` | 1 |
-| `SW1, SW2` | Reset (`EN`) & `BOOT` | 2-Pin Tactile Switch | SMD 3 × 6 × 2.5 mm | `C318884` | 2 |
-| `SW3` | Main Power Switch | `MSK-12C02` SPDT Slide Switch | SMD | `C431540` | 1 |
-| `C1, C2` | Motor Bulk Caps | `22µF` 10V MLCC | `0805` | `C45783` | 2 |
-| `C3–C6` | Power Bulk Caps | `10µF` 10V MLCC | `0805` | `C15850` | 4 |
-| `C7–C11, C14` | Decoupling Caps | `0.1µF` 16V MLCC | `0805` | `C49678` | 6 |
-| `C12` | `DRV8833 VINT` Cap | `2.2µF` 10V MLCC | `0805` | `C49217` | 1 |
-| `C13` | `DRV8833 VCP` Cap | `10nF` (`0.01µF`) 16V MLCC | `0805` | `C57112` | 1 |
-| `C9` | `EN` Delay Cap | `1µF` 16V MLCC | `0805` | `C28323` | 1 |
-| `R1, R2, R5` | Pull-up Resistors | `10kΩ` | `0805` | `C17414` | 3 |
-| `R3` | `TP4056 PROG` Resistor | `4.7kΩ` (`~250 mA` charge) | `0805` | `C17673` | 1 |
-| `R4, R11` | LED / Gate Resistors | `1kΩ` | `0805` | `C17513` | 2 |
-| `R6, R7` | USB-C `CC1/CC2` | `5.1kΩ` | `0805` | `C27834` | 2 |
-| `R8, R9` | USB `D+/D-` Damping | `22Ω` | `0805` | `C17561` | 2 |
-| `R10` | Headlight Resistor | `100Ω` | `0805` | `C17408` | 1 |
+Full itemized CSV available in [`BOM.csv`](./BOM.csv) (**Total including shipping & tax: `$161.20`**).
 
-### Off-Board Mechanical & Optical Parts
+| Part | Type | Vendor | Qty | Unit (USD) | Total (USD) | Notes |
+| :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| [Custom PCB Fabrication + Economic PCBA](https://jlcpcb.com) | PCB | JLCPCB | 5 | `$4.56` | `$22.80` | 0.8 mm 2-layer FR4 + top-side PCBA for 24-pin FPC & USB-C |
+| JLCPCB Shipping | Shipping | JLCPCB | 1 | `$12.71` | `$12.71` | Combined PCB + PCBA shipping to Edinburg, VA |
+| [LCSC Electronic Components (23-Line BOM)](https://lcsc.com) | Part | LCSC | 1 | `$32.16` | `$32.16` | `ESP32-S3-WROOM-1-N16R8`, `DRV8833PWPR`, `ME6211`, `TP4056`, `WS2812B`, `MLT-5020`, `2N7002`, switches, LEDs, `0805` R/C passives (w/ spares) |
+| LCSC Shipping | Shipping | LCSC | 1 | `$9.98` | `$9.98` | Global Direct Standard Line to Edinburg, VA 22824 |
+| [6mm Planetary Gearmotor (Level 2)](https://amazon.com) | Part | Amazon | 4 | `$10.37` | `$41.48` | Ymiko 6 mm 3V DC metal reduction motor (`1:26`, 1200 RPM, 2 mm D-shaft) |
+| [FKM O-Ring Tires (50-Pack)](https://amazon.com) | Part | Amazon | 1 | `$5.99` | `$5.99` | DEFANEX `7 mm OD × 2 mm ID × 2.5 mm W` green fluorine rubber O-rings |
+| [OV2640 Camera Module (2-Pack)](https://amazon.com) | Part | Amazon | 1 | `$22.99` | `$22.99` | Aideepen 24-pin 0.5 mm FPC, 160° wide-angle 2 MP sensor |
+| [1S 3.7V 320mAh LiPo Battery](https://amazon.com) | Part | Amazon | 1 | `$8.99` | `$8.99` | EEMB `402535` pouch battery with PCM (`4.3 × 25.5 × 36 mm`) |
+| Amazon Shipping & Tax | Tax or fee | Amazon | 1 | `$4.10` | `$4.10` | Free shipping + estimated Virginia sales tax |
+| **Total** | **—** | **All Vendors** | **—** | **—** | **`$161.20`** | **Complete Tier 2 project total** |
 
-| Part | Specification | Qty |
-| :--- | :--- | :--- |
-| **Motors** | Ymiko 6 mm Planetary Gearmotor, 3V DC, Level 2 (`1:26`, 1200 RPM, 2 mm D-shaft) | 4 |
-| **Tires** | FKM Metric O-Rings: `7.0 mm OD × 2.0 mm ID × 2.5 mm Width` | 4 |
-| **Camera** | OV2640 24-Pin 0.5 mm Pitch Module, 160° Wide-Angle, ~75 mm Flex Cable | 1 |
-| **Battery** | EEMB `402535` 3.7V 320mAh 1S LiPo Pouch with PCM (`4.3 × 25.5 × 36 mm`) | 1 |
-| **Headlight (`D2`)** | 3 mm Round White THT LED (leads bent 90° horizontal) | 1 |
+
 
 ---
+
+
 
 ## GPIO Pinout (`ESP32-S3-WROOM-1`)
 
