@@ -4,7 +4,7 @@ Ultra-low-profile (**<10.00000 mm total height**) 4WD tank-drive ESP32-S3 FPV ro
 ---
 
 ## Specifications
-* **Total Height:** `7.0 mm` (defined by 7.0 mm O-ring tires; PCB thickness `0.8 mm`)
+* **Total Height:** `<10.00000 mm` (defined by 7.0 mm O-ring tires; PCB thickness `0.8 mm`)
 * **MCU:** `ESP32-S3-WROOM-1-N8R2` (8 MB Flash, 2 MB PSRAM, native USB-JTAG/Serial, 2.4 GHz Wi-Fi)
 * **Camera:** OV2640 2 MP (24-pin, 0.5 mm FPC, 160° wide-angle)
 * **Drive:** 4× 6 mm planetary gearmotors (Level 2, 1:26, 1200 RPM @ 3V) wired in 2-channel parallel skid-steer via `DRV8833PWP`
