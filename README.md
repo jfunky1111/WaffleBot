@@ -12,6 +12,11 @@ Ultra-low-profile (**<10.00000 mm total height**) 4WD tank-drive ESP32-S3 FPV ro
 * **Peripherals:** 3 mm white THT headlight (`D2`), `WS2812B-5050` addressable RGB status LED (`D3`), `MLT-5020` SMD piezo buzzer (`BZ1`)
 * **Minimum IC Pitch:** `0.65 mm` (`DRV8833PWP` HTSSOP-16); all passives `0805`
 
+
+<img width="989" height="586" alt="image" src="https://github.com/user-attachments/assets/658dd13b-ae75-4669-a5c5-f2f593dafcf3" />
+
+
+
 ---
 
 ## Hardware & Bill of Materials (BOM)
@@ -60,6 +65,7 @@ Ultra-low-profile (**<10.00000 mm total height**) 4WD tank-drive ESP32-S3 FPV ro
 ## GPIO Pinout (`ESP32-S3-WROOM-1`)
 
 ### Drive & Peripherals
+<img width="3508" height="2480" alt="image" src="https://github.com/user-attachments/assets/11d4d949-4e8f-4e0a-b30b-0bba917df6a3" />
 
 | ESP32-S3 Pin | GPIO | Net | Function |
 | :--- | :--- | :--- | :--- |
@@ -108,6 +114,10 @@ Ultra-low-profile (**<10.00000 mm total height**) 4WD tank-drive ESP32-S3 FPV ro
 * **Center Battery Bay:** `26.5 mm × 38.0 mm` (retains `402535` LiPo flush with Kapton tape across bottom)
 * **4× Motor Pockets:** `6.3 mm × 20.0 mm` (motors strapped with tinned copper wire across flanking `GND` pads)
 * **4× Wheel Wells:** `8.0 mm × 3.8 mm` (clearance for `7.0 mm × 2.5 mm` O-rings)
+
+
+<img width="379" height="416" alt="image" src="https://github.com/user-attachments/assets/c84db62a-c298-45fa-a7c2-3541d8acbd3c" />
+
 
 ### Instructions/Tips
 * **Thermal Pads (`U1`, `U2`, `U4`):** Solder from `B.Cu` through the plated thermal vias using flux and a chisel tip.
