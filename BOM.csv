@@ -1,0 +1,11 @@
+Part,Type,Quantity,Unit price (USD),Line total (USD),Link,Vendor,Funding,Notes,Description,Part Number / SKU
+Custom PCB Fabrication,PCB,1,22.80,22.80,https://cart.jlcpcb.com/quote/gerberviewThree/?qs=cdf997df94ab478289683311101c44eb_1_0_1_0_0.html,JLCPCB,Grant,Special offer bare PCB fabrication,0.8mm 2-Layer FR4 Green LeadFree HASL (wafflebot_Y20),Y20-12223937A
+JLCPCB Shipping,Shipping,1,12.71,12.71,https://jlcpcb.com,JLCPCB,Grant,PCB + PCBA shipping,"Shipping to Edinburg, VA (US)",Shipping
+LCSC Electronic Components (23-Line BOM),Part,1,32.16,32.16,https://www.lcsc.com/personalCenter/myProject/detail?id=5E165FED4C989880C5AD3303392E8916&lcsc_vid=RFBdUgVeQlRWUQJSTwUMUQFVFgBcVQICEQRcUQcEE1MxVlNfQFdcX1BVRVheXjtW&spm=wm.bjg.btn.cre___wm.sy.ssl.bom.sc,LCSC,Grant,Merchandise total $32.21 minus $0.05 discount; includes spares,"ESP32-S3-WROOM-1-N16R8, DRV8833PWPR, ME6211C33M5G-N, TP4056, WS2812B, MLT-5020, 2N7002, switches, LEDs, 0805 R/C passives",C2913202 / C50506 / C82942 / C16581 / C114586 / C94598 / C8545
+LCSC Shipping,Shipping,1,9.98,9.98,https://lcsc.com,LCSC,Grant,10-18 business days delivery,"Global Direct Standard Line to Edinburg, VA 22824",Global Direct Standard Line
+6mm Planetary Gearmotor (Level 2),Part,4,10.37,41.48,https://www.amazon.com/dp/B0HBG3HC74,Amazon,Grant,4 motors for 4WD skid-steer drive,"Ymiko 6mm 3V DC Multi-Stage Metal Reduction Motor (1:26, 1200 RPM, 2mm D-shaft)",B0HBG3HC74
+FKM O-Ring Tires (50-Pack),Part,1,5.99,5.99,https://www.amazon.com/dp/B0G3NBX6V5,Amazon,Grant,4 used as tires + spares,"DEFANEX 50pcs Fluorine Rubber O-Rings 7mm OD x 2mm ID x 2.5mm Width, Green",B0G3NBX6V5
+OV2640 Camera Module (2-Pack),Part,1,22.99,22.99,https://www.amazon.com/dp/B09XXPX4SP,Amazon,Grant,Includes 1 spare camera module,Aideepen OV2640 Camera Module 160-Degree Wide-Angle Lens 2MP Sensor (24-Pin),B09XXPX4SP
+1S 3.7V 320mAh LiPo Battery,Part,1,8.99,8.99,https://www.amazon.com/dp/B08215N9R8,Amazon,Grant,Fits center PCB cutout,EEMB 402535 3.7V LiPo Battery 320mAh Rechargeable with PCM (4.3 x 25.5 x 36mm),B08215N9R8
+Amazon Tax,Tax or fee,1,4.10,4.10,https://www.amazon.com,Amazon,Grant,"Free shipping to Edinburg, VA","Shipping to Edinburg, VA 22824",Shipping
+Total,,,,161.20,,,,,,
