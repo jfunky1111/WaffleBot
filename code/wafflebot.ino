@@ -3,29 +3,20 @@
 #include <WiFi.h>
 #include <Adafruit_NeoPixel.h>
 
-// ==========================================
-// 1. WIFI ACCESS POINT SETTINGS
-// ==========================================
 const char *AP_SSID = "WaffleBot";
-const char *AP_PASS = "wafflebot123";  // Min 8 characters
+const char *AP_PASS = "wafflebot123";
 
-// ==========================================
-// 2. EXACT WAFFLEBOT PCB PINOUT (ESP32-S3)
-// ==========================================
-// Motor Driver (DRV8833)
-#define PIN_AIN1 1   // Left Motors Forward
-#define PIN_AIN2 2   // Left Motors Reverse
-#define PIN_BIN1 42  // Right Motors Forward
-#define PIN_BIN2 41  // Right Motors Reverse
+#define PIN_AIN1 1
+#define PIN_AIN2 2
+#define PIN_BIN1 42
+#define PIN_BIN2 41
 
-// Peripherals
-#define PIN_HEADLIGHT 13  // 3mm White THT LED (D2)
-#define PIN_RGB_LED 14    // WS2812B-5050 (D3)
-#define PIN_BUZZER 21     // MLT-5020 Piezo Buzzer via 2N7002 (BZ1)
+#define PIN_HEADLIGHT 13
+#define PIN_RGB_LED 14
+#define PIN_BUZZER 21
 
-// OV2640 Camera (24-Pin FPC J1)
-#define PWDN_GPIO_NUM -1   // Tied to GND on PCB
-#define RESET_GPIO_NUM -1  // Pulled to 3V3 via 10k on PCB
+#define PWDN_GPIO_NUM -1
+#define RESET_GPIO_NUM -1
 #define XCLK_GPIO_NUM 16
 #define SIOD_GPIO_NUM 4
 #define SIOC_GPIO_NUM 5
@@ -41,22 +32,15 @@ const char *AP_PASS = "wafflebot123";  // Min 8 characters
 #define HREF_GPIO_NUM 7
 #define PCLK_GPIO_NUM 8
 
-// ==========================================
-// 3. MOTOR & RGB CONFIGURATION
-// ==========================================
-// Cap PWM to ~68% (175/255) so 4.2V LiPo delivers ~2.9V RMS to 3.0V Level 2 motors
 const int MAX_PWM = 175;
-const int PWM_FREQ = 20000;  // 20 kHz (silent ultrasonic motor PWM)
-const int PWM_RES = 8;       // 8-bit (0-255)
+const int PWM_FREQ = 20000;
+const int PWM_RES = 8;
 
 Adafruit_NeoPixel rgb(1, PIN_RGB_LED, NEO_GRB + NEO_KHZ800);
 httpd_handle_t control_httpd = NULL;
 httpd_handle_t stream_httpd = NULL;
 bool headlightState = false;
 
-// ==========================================
-// 4. HARDWARE CONTROL HELPERS
-// ==========================================
 void setStatusColor(uint8_t r, uint8_t g, uint8_t b) {
   rgb.setPixelColor(0, rgb.Color(r, g, b));
   rgb.show();
@@ -68,7 +52,6 @@ void beep(int freq, int durationMs) {
   noTone(PIN_BUZZER);
 }
 
-// Speed range: -100 (full reverse) to +100 (full forward)
 void setMotorChannel(int pinFwd, int pinRev, int speedPercent) {
   speedPercent = constrain(speedPercent, -100, 100);
   int duty = map(abs(speedPercent), 0, 100, 0, MAX_PWM);
@@ -80,7 +63,6 @@ void setMotorChannel(int pinFwd, int pinRev, int speedPercent) {
     ledcWrite(pinFwd, 0);
     ledcWrite(pinRev, duty);
   } else {
-    // Active brake / stop
     ledcWrite(pinFwd, 0);
     ledcWrite(pinRev, 0);
   }
@@ -91,9 +73,6 @@ void driveTank(int leftSpeed, int rightSpeed) {
   setMotorChannel(PIN_BIN1, PIN_BIN2, rightSpeed);
 }
 
-// ==========================================
-// 5. EMBEDDED MOBILE WEB UI (HTML/CSS/JS)
-// ==========================================
 static const char INDEX_HTML[] PROGMEM = R"rawliteral(
 <!DOCTYPE html>
 <html>
@@ -170,7 +149,7 @@ static const char INDEX_HTML[] PROGMEM = R"rawliteral(
     function setupSlider(trackId, knobId, isLeft) {
       const track = document.getElementById(trackId);
       const knob = document.getElementById(knobId);
-      const maxTravel = 50; // px from center
+      const maxTravel = 50;
 
       function update(clientY) {
         const rect = track.getBoundingClientRect();
@@ -206,7 +185,6 @@ static const char INDEX_HTML[] PROGMEM = R"rawliteral(
 
     function honk() { fetch('/horn'); }
 
-    // Desktop WASD / Arrow Key Support
     const keys = {};
     window.addEventListener('keydown', e => {
       if (keys[e.key]) return;
@@ -230,11 +208,8 @@ static const char INDEX_HTML[] PROGMEM = R"rawliteral(
 </html>
 )rawliteral";
 
-// ==========================================
-// 6. HTTP HANDLERS (UI, DRIVE, STREAM)
-// ==========================================
 static esp_err_t index_handler(httpd_req_t *req) {
-  setStatusColor(0, 40, 0);  // Green when UI connected
+  setStatusColor(0, 40, 0);
   httpd_resp_set_type(req, "text/html");
   return httpd_resp_send(req, INDEX_HTML, HTTPD_RESP_USE_STRLEN);
 }
@@ -266,7 +241,6 @@ static esp_err_t horn_handler(httpd_req_t *req) {
   return ESP_OK;
 }
 
-// MJPEG Video Stream Handler (Port 81)
 #define PART_BOUNDARY "123456789000000000000987654321"
 static const char *STREAM_CONTENT_TYPE = "multipart/x-mixed-replace;boundary=" PART_BOUNDARY;
 static const char *STREAM_BOUNDARY = "\r\n--" PART_BOUNDARY "\r\n";
@@ -286,7 +260,6 @@ static esp_err_t stream_handler(httpd_req_t *req) {
       res = ESP_FAIL;
     } else {
       size_t hlen = snprintf(part_buf, 64, STREAM_PART, fb->len);
-
       res = httpd_resp_send_chunk(req, STREAM_BOUNDARY, strlen(STREAM_BOUNDARY));
       if (res == ESP_OK) res = httpd_resp_send_chunk(req, part_buf, hlen);
       if (res == ESP_OK) res = httpd_resp_send_chunk(req, (const char *)fb->buf, fb->len);
@@ -296,45 +269,49 @@ static esp_err_t stream_handler(httpd_req_t *req) {
   }
   return res;
 }
+
 void startServers() {
   httpd_config_t config = HTTPD_DEFAULT_CONFIG();
   config.server_port = 80;
+
   httpd_uri_t index_uri = { "/", HTTP_GET, index_handler, NULL };
   httpd_uri_t drive_uri = { "/drive", HTTP_GET, drive_handler, NULL };
   httpd_uri_t light_uri = { "/light", HTTP_GET, light_handler, NULL };
   httpd_uri_t horn_uri = { "/horn", HTTP_GET, horn_handler, NULL };
+
   if (httpd_start(&control_httpd, &config) == ESP_OK) {
     httpd_register_uri_handler(control_httpd, &index_uri);
     httpd_register_uri_handler(control_httpd, &drive_uri);
     httpd_register_uri_handler(control_httpd, &light_uri);
     httpd_register_uri_handler(control_httpd, &horn_uri);
   }
+
   config.server_port = 81;
   config.ctrl_port += 1;
   httpd_uri_t stream_uri = { "/stream", HTTP_GET, stream_handler, NULL };
+
   if (httpd_start(&stream_httpd, &config) == ESP_OK) {
     httpd_register_uri_handler(stream_httpd, &stream_uri);
   }
 }
-// ==========================================
-// 7. SETUP & LOOP
-// ==========================================
+
 void setup() {
   Serial.begin(115200);
-  // Initialize Peripherals
+
   pinMode(PIN_HEADLIGHT, OUTPUT);
   digitalWrite(PIN_HEADLIGHT, LOW);
   pinMode(PIN_BUZZER, OUTPUT);
+
   rgb.begin();
   rgb.setBrightness(40);
-  setStatusColor(0, 0, 40);  // Blue = Booting
-  // Initialize Motor PWM Channels (ESP32 Arduino Core 3.x API)
+  setStatusColor(0, 0, 40);
+
   ledcAttach(PIN_AIN1, PWM_FREQ, PWM_RES);
   ledcAttach(PIN_AIN2, PWM_FREQ, PWM_RES);
+
   ledcAttach(PIN_BIN1, PWM_FREQ, PWM_RES);
   ledcAttach(PIN_BIN2, PWM_FREQ, PWM_RES);
   driveTank(0, 0);
-  // Initialize OV2640 Camera
   camera_config_t cam;
   cam.ledc_channel = LEDC_CHANNEL_4;
   cam.ledc_timer = LEDC_TIMER_2;
@@ -356,27 +333,24 @@ void setup() {
   cam.pin_reset = RESET_GPIO_NUM;
   cam.xclk_freq_hz = 20000000;
   cam.pixel_format = PIXFORMAT_JPEG;
-  cam.frame_size = FRAMESIZE_VGA;  // 640x480 for fast, low-latency FPV
-  cam.jpeg_quality = 14;           // 10-63 (lower = higher quality)
+  cam.frame_size = FRAMESIZE_VGA;
+  cam.jpeg_quality = 14;
   cam.fb_count = 2;
   cam.fb_location = CAMERA_FB_IN_PSRAM;
   cam.grab_mode = CAMERA_GRAB_LATEST;
   if (esp_camera_init(&cam) != ESP_OK) {
     Serial.println("Camera init failed!");
-    setStatusColor(50, 0, 0);  // Red = Camera error
+    setStatusColor(50, 0, 0);
     beep(400, 300);
     return;
   }
-  // Flip vertically/horizontally if your camera mounts upside down
   sensor_t *s = esp_camera_sensor_get();
   s->set_vflip(s, 1);
   s->set_hmirror(s, 1);
-  // Start Wi-Fi Access Point
   WiFi.softAP(AP_SSID, AP_PASS);
   Serial.print("AP IP Address: ");
-  Serial.println(WiFi.softAPIP());  // Default: 192.168.4.1
+  Serial.println(WiFi.softAPIP());
   startServers();
-  // Ready Chime!
   beep(1500, 80);
   beep(2000, 80);
   beep(2600, 120);
