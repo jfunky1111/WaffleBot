@@ -114,3 +114,10 @@ Ultra-low-profile (**7.0 mm total height**) 4WD tank-drive ESP32-S3 FPV rover bu
 * **O-Ring Tires:** Apply a pinpoint drop of CA glue to the 2 mm D-shaft (away from the gearbox bearing) before sliding on the `7 mm × 2 mm × 2.5 mm` O-ring.
 * **First Flash:** Hold `BOOT` (`SW2`), tap `EN` (`SW1`), release `BOOT` to enumerate native ESP32-S3 USB CDC/JTAG port. Enable **OPI/QSPI PSRAM** (`2MB PSRAM`) in board settings.
 * **Motor PWM Limit:** Cap normal drive duty cycle at **60%–75%** (`~2.5V–3.0V` RMS) to protect the 3.0V-rated Level 2 gearboxes from over-voltage on a fully charged 4.2V LiPo.
+
+
+
+
+Credits
+Thanks to Hack Club for sponsoring this project!
+OHHH MY GOSH THAT TOOK SO LONG TO WRITE I NEED A LIFE
